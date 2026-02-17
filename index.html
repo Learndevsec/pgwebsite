@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise PG Demo</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f5f7fa;
+}
+
+/* HERO SECTION */
+.hero{
+    background:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2') center/cover;
+    height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    text-align:center;
+}
+.hero h1{font-size:48px; margin:0;}
+.hero p{font-size:20px; margin:10px 0;}
+.btn{
+    padding:12px 25px;
+    margin:10px 5px;
+    border:none;
+    border-radius:25px;
+    background:#ff6b00;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+}
+.btn:hover{background:#e85d00;}
+
+/* SECTIONS */
+.section{padding:50px 10%;}
+.section h2{text-align:center;margin-bottom:30px;}
+
+/* ROOM CARDS */
+.rooms{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+.room-card{
+    background:white;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    padding:15px;
+}
+.room-card h3{text-align:center;}
+.room-gallery img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+    display:none;
+}
+.room-gallery img.active{display:block;}
+.room-thumbs{
+    display:flex;
+    justify-content:center;
+    margin-top:10px;
+}
+.room-thumbs img{
+    width:60px;
+    height:50px;
+    object-fit:cover;
+    margin:0 5px;
+    cursor:pointer;
+    border-radius:5px;
+    border:2px solid transparent;
+}
+.room-thumbs img:hover{border:2px solid #ff6b00;}
+
+/* FACILITIES */
+.facilities{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:20px;
+}
+.facilities button{
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:20px;
+    border:none;
+    background:#ff6b00;
+    color:white;
+}
+.facilities button:hover{background:#e85d00;}
+.facility-gallery img{
+    width:100%;
+    max-width:400px;
+    border-radius:10px;
+    display:none;
+    margin:auto;
+}
+.facility-gallery img.active{display:block;}
+
+/* GALLERY GRID */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:10px;
+}
+.gallery img{width:100%; border-radius:8px;}
+
+/* CONTACT */
+.contact{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Sunrise PG</h1>
+    <p>Comfortable Stay Near IT Park</p>
+    <a class="btn" href="tel:9999999999">Call Now</a>
+    <a class="btn" href="#">WhatsApp</a>
+  </div>
+</div>
+
+<!-- ROOM OPTIONS -->
+<div class="section">
+<h2>Room Options</h2>
+<div class="rooms">
+
+<!-- 1 Sharing -->
+<div class="room-card">
+<h3>1 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://via.placeholder.com/400x250?text=1Share+1" class="active">
+<img src="https://via.placeholder.com/400x250?text=1Share+2">
+<img src="https://via.placeholder.com/400x250?text=1Share+3">
+<img src="https://via.placeholder.com/400x250?text=1Share+4">
+</div>
+<div class="room-thumbs">
+<img src="https://via.placeholder.com/60x50?text=1-1" onclick="showRoomImage(this,'room1')">
+<img src="https://via.placeholder.com/60x50?text=1-2" onclick="showRoomImage(this,'room1')">
+<img src="https://via.placeholder.com/60x50?text=1-3" onclick="showRoomImage(this,'room1')">
+<img src="https://via.placeholder.com/60x50?text=1-4" onclick="showRoomImage(this,'room1')">
+</div>
+<p style="text-align:center;"><b>Starting ₹9000 / month</b></p>
+</div>
+
+<!-- 2 Sharing -->
+<div class="room-card">
+<h3>2 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://via.placeholder.com/400x250?text=2Share+1" class="active">
+<img src="https://via.placeholder.com/400x250?text=2Share+2">
+<img src="https://via.placeholder.com/400x250?text=2Share+3">
+<img src="https://via.placeholder.com/400x250?text=2Share+4">
+</div>
+<div class="room-thumbs">
+<img src="https://via.placeholder.com/60x50?text=2-1" onclick="showRoomImage(this,'room2')">
+<img src="https://via.placeholder.com/60x50?text=2-2" onclick="showRoomImage(this,'room2')">
+<img src="https://via.placeholder.com/60x50?text=2-3" onclick="showRoomImage(this,'room2')">
+<img src="https://via.placeholder.com/60x50?text=2-4" onclick="showRoomImage(this,'room2')">
+</div>
+<p style="text-align:center;"><b>Starting ₹6500 / month</b></p>
+</div>
+
+<!-- 3 Sharing -->
+<div class="room-card">
+<h3>3 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://via.placeholder.com/400x250?text=3Share+1" class="active">
+<img src="https://via.placeholder.com/400x250?text=3Share+2">
+<img src="https://via.placeholder.com/400x250?text=3Share+3">
+<img src="https://via.placeholder.com/400x250?text=3Share+4">
+</div>
+<div class="room-thumbs">
+<img src="https://via.placeholder.com/60x50?text=3-1" onclick="showRoomImage(this,'room3')">
+<img src="https://via.placeholder.com/60x50?text=3-2" onclick="showRoomImage(this,'room3')">
+<img src="https://via.placeholder.com/60x50?text=3-3" onclick="showRoomImage(this,'room3')">
+<img src="https://via.placeholder.com/60x50?text=3-4" onclick="showRoomImage(this,'room3')">
+</div>
+<p style="text-align:center;"><b>Starting ₹5000 / month</b></p>
+</div>
+
+<!-- 4 Sharing -->
+<div class="room-card">
+<h3>4 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://via.placeholder.com/400x250?text=4Share+1" class="active">
+<img src="https://via.placeholder.com/400x250?text=4Share+2">
+<img src="https://via.placeholder.com/400x250?text=4Share+3">
+<img src="https://via.placeholder.com/400x250?text=4Share+4">
+</div>
+<div class="room-thumbs">
+<img src="https://via.placeholder.com/60x50?text=4-1" onclick="showRoomImage(this,'room4')">
+<img src="https://via.placeholder.com/60x50?text=4-2" onclick="showRoomImage(this,'room4')">
+<img src="https://via.placeholder.com/60x50?text=4-3" onclick="showRoomImage(this,'room4')">
+<img src="https://via.placeholder.com/60x50?text=4-4" onclick="showRoomImage(this,'room4')">
+</div>
+<p style="text-align:center;"><b>Starting ₹4000 / month</b></p>
+</div>
+
+</div>
+</div>
+
+<!-- FACILITIES -->
+<div class="section">
+<h2>Facilities</h2>
+<div class="facilities">
+<button onclick="showFacility('gym')">Gym</button>
+<button onclick="showFacility('kitchen')">Kitchen</button>
+<button onclick="showFacility('bathroom')">Bathroom</button>
+</div>
+<div class="facility-gallery">
+<img id="gym" src="https://via.placeholder.com/400x250?text=Gym+1" class="active">
+<img id="kitchen" src="https://via.placeholder.com/400x250?text=Kitchen+1">
+<img id="bathroom" src="https://via.placeholder.com/400x250?text=Bathroom+1">
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+<h2>Book Your Stay Today</h2>
+<p>Call or WhatsApp for Availability</p>
+<a class="btn" href="tel:9999999999">Call Now</a>
+<a class="btn" href="#">WhatsApp</a>
+</div>
+
+<script>
+// ROOM IMAGE SWITCH
+function showRoomImage(thumbnail, roomClass){
+  let card = thumbnail.closest('.room-card');
+  let imgs = card.querySelectorAll('.room-gallery img');
+  imgs.forEach(img=>img.classList.remove('active'));
+  let index = Array.from(thumbnail.parentNode.children).indexOf(thumbnail);
+  imgs[index].classList.add('active');
+}
+
+// FACILITY IMAGE SWITCH
+function showFacility(fac){
+  document.querySelectorAll('.facility-gallery img').forEach(img=>{
+    img.classList.remove('active');
+  });
+  document.getElementById(fac).classList.add('active');
+}
+</script>
+
+</body>
+</html>
